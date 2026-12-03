@@ -1,0 +1,7 @@
+- run: |
+    mkdir -p out
+    docker run --rm --shm-size=2g -v "$PWD/out:/output" \
+      ghcr.io/openzim/zimit zimit --seeds https://simplypsychology.org/ \
+      --name sp --scope host --depth 0 --pageLimit 1500 --workers 2 --output /output
+- uses: actions/upload-artifact@v4
+  with: { name: sp-zim, path: out/*.zim } 
