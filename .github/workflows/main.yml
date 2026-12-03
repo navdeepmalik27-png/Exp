@@ -6,6 +6,7 @@ on:
 jobs:
   build-zim:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - name: Run zimit
         run: |
@@ -17,7 +18,6 @@ jobs:
             --scopeType host \
             --pageLimit 1500 \
             --workers 2 \
-            --timeLimit 14400 \
             --output /output
 
       - name: Upload ZIM artifact
