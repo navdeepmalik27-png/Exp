@@ -6,7 +6,7 @@ on:
 jobs:
   build-zim:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 1200
     steps:
       - name: Run zimit
         run: |
@@ -16,7 +16,7 @@ jobs:
             --seeds https://www.simplypsychology.org/ \
             --name sp \
             --scopeType host \
-            --pageLimit 1500 \
+            --pageLimit 3000 \
             --workers 2 \
             --output /output
 
